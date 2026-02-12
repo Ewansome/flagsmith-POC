@@ -1,0 +1,11 @@
+{
+  "environment_key_pairs": [
+    {
+      "server_side_key": "ser.mJTSLPe7nzQPJYPXKGP6Br",
+      "client_side_key": "E8UmdPLD4NqEZcaU2NYero"
+    }
+  ],
+  "api_url": "https://api.flagsmith.com/api/v1",
+  "api_poll_frequency_seconds": 10,
+  "allow_origins": ["*"]
+}
