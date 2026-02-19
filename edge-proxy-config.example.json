@@ -1,8 +1,8 @@
 {
   "environment_key_pairs": [
     {
-      "server_side_key": "ser.mJTSLPe7nzQPJYPXKGP6Br",
-      "client_side_key": "E8UmdPLD4NqEZcaU2NYero"
+      "server_side_key": "your-flagsmith-server-side-key",
+      "client_side_key": "your-flagsmith-client-side-key"
     }
   ],
   "api_url": "https://api.flagsmith.com/api/v1",
