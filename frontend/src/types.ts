@@ -7,7 +7,7 @@ export interface FeaturesResponse {
   features: Record<string, Feature>;
 }
 
-export interface LoginResponse {
-  user_id: string;
-  display_name: string;
+export interface AuthUser {
+  username: string;
+  token: string;
 }

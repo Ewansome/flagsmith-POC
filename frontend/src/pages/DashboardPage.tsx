@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import type { Feature, FeaturesResponse } from '../types'
+import type { AuthUser, Feature, FeaturesResponse } from '../types'
 import '../App.css'
 
 interface Props {
-  user: { user_id: string; display_name: string }
+  user: AuthUser
   onLogout: () => void
 }
 
@@ -14,14 +14,16 @@ export default function DashboardPage({ user, onLogout }: Props) {
   const navigate = useNavigate()
 
   useEffect(() => {
-    fetch(`/api/features?user_id=${encodeURIComponent(user.user_id)}`)
+    fetch('/api/features', {
+      headers: { Authorization: `Bearer ${user.token}` },
+    })
       .then(res => {
         if (!res.ok) throw new Error('Failed to fetch features')
         return res.json() as Promise<FeaturesResponse>
       })
       .then(data => setFeatures(data.features))
       .catch(err => setError(err.message))
-  }, [user.user_id])
+  }, [user.token])
 
   const handleLogout = () => {
     onLogout()
@@ -33,7 +35,7 @@ export default function DashboardPage({ user, onLogout }: Props) {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h1>Dashboard</h1>
       </div>
-      <p>Logged in as <strong>{user.display_name}</strong></p>
+      <p>Logged in as <strong>{user.username}</strong></p>
 
       {error && <p style={{ color: '#f44336' }}>{error}</p>}
 
