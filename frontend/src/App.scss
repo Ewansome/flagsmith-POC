@@ -1,0 +1,79 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+#root {
+  max-width: $max-width-root;
+  margin: 0 auto;
+  padding: $spacing-xl;
+}
+
+.card {
+  border-radius: $border-radius;
+  border: 1px solid $color-border;
+  padding: $spacing-lg;
+  margin: $spacing-md 0;
+}
+
+select,
+input[type="text"],
+input[type="password"] {
+  border-radius: $border-radius;
+  border: 1px solid $color-border;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-family: inherit;
+  background-color: $color-bg-dark;
+  color: inherit;
+  width: 100%;
+  margin-bottom: $spacing-md;
+  box-sizing: border-box;
+}
+
+.feature-enabled {
+  border-color: $color-enabled;
+  background-color: rgba($color-enabled, 0.1);
+}
+
+.feature-disabled {
+  border-color: $color-disabled;
+  background-color: rgba(100, 100, 100, 0.1);
+}
+
+.badge {
+  display: inline-block;
+  padding: $spacing-xs 0.75em;
+  border-radius: $border-radius-badge;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.badge-enabled {
+  background-color: $color-enabled;
+  color: white;
+}
+
+.badge-disabled {
+  background-color: $color-disabled;
+  color: white;
+}
+
+.error-text {
+  color: $color-error;
+}
+
+.flex-between {
+  @include flex-between;
+}
+
+.feature-value {
+  margin: $spacing-sm 0 0;
+  opacity: $opacity-muted;
+}
+
+@media (prefers-color-scheme: light) {
+  select,
+  input[type="text"],
+  input[type="password"] {
+    background-color: $color-bg-light;
+  }
+}
