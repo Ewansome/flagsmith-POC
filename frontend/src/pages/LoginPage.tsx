@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { AuthUser } from '../types'
-import '../App.css'
+import '../App.scss'
 
 interface Props {
   onLogin: (user: AuthUser) => void
@@ -55,7 +55,7 @@ export default function LoginPage({ onLogin }: Props) {
         />
         <button type="submit">Log in</button>
       </form>
-      {error && <p style={{ color: '#f44336' }}>{error}</p>}
+      {error && <p className="error-text">{error}</p>}
     </>
   )
 }

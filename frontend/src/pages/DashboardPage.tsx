@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { AuthUser, Feature, FeaturesResponse } from '../types'
-import '../App.css'
+import '../App.scss'
 
 interface Props {
   user: AuthUser
@@ -32,12 +32,12 @@ export default function DashboardPage({ user, onLogout }: Props) {
 
   return (
     <>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="flex-between">
         <h1>Dashboard</h1>
       </div>
       <p>Logged in as <strong>{user.username}</strong></p>
 
-      {error && <p style={{ color: '#f44336' }}>{error}</p>}
+      {error && <p className="error-text">{error}</p>}
 
       {!features && !error && <p>Loading features...</p>}
 
@@ -46,14 +46,14 @@ export default function DashboardPage({ user, onLogout }: Props) {
           <h2>Feature Flags</h2>
           {Object.entries(features).map(([name, flag]) => (
             <div key={name} className={`card ${flag.enabled ? 'feature-enabled' : 'feature-disabled'}`}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div className="flex-between">
                 <strong>{name}</strong>
                 <span className={`badge ${flag.enabled ? 'badge-enabled' : 'badge-disabled'}`}>
                   {flag.enabled ? 'Enabled' : 'Disabled'}
                 </span>
               </div>
               {flag.value !== null && (
-                <p style={{ margin: '0.5rem 0 0', opacity: 0.7 }}>Value: {String(flag.value)}</p>
+                <p className="feature-value">Value: {String(flag.value)}</p>
               )}
             </div>
           ))}
